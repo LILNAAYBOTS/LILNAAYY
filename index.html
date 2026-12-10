@@ -1,227 +1,7 @@
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090f">
-  <title>Esdeath Cloud</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at top, #252044 0%, transparent 55%),
-        #09090f;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 22px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 440px;
-      text-align: center;
-    }
-
-    .logo {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 18px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #8056ff, #321b73);
-      display: grid;
-      place-items: center;
-      font-size: 35px;
-      font-weight: bold;
-      box-shadow: 0 0 35px #754cff55;
-    }
-
-    h1 {
-      font-size: 29px;
-      letter-spacing: 2px;
-    }
-
-    .subtitle {
-      color: #9995ae;
-      margin-top: 9px;
-      font-size: 14px;
-    }
-
-    .card {
-      margin-top: 35px;
-      background: #15141f;
-      border: 1px solid #302b45;
-      border-radius: 20px;
-      padding: 25px;
-      text-align: left;
-      box-shadow: 0 15px 50px #0006;
-    }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      color: #bdb8d0;
-      font-size: 13px;
-      margin-bottom: 25px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      background: #45df91;
-      border-radius: 50%;
-      box-shadow: 0 0 12px #45df91;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      color: #c7c2d7;
-      margin-bottom: 10px;
-    }
-
-    .input {
-      width: 100%;
-      padding: 15px;
-      background: #0d0c14;
-      border: 1px solid #39334f;
-      border-radius: 11px;
-      color: white;
-      outline: none;
-      font-size: 15px;
-    }
-
-    .input:focus {
-      border-color: #936cff;
-    }
-
-    .button {
-      width: 100%;
-      margin-top: 17px;
-      padding: 15px;
-      border: none;
-      border-radius: 11px;
-      background: linear-gradient(100deg, #8056ff, #5531bd);
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-
-    .notice {
-      margin-top: 19px;
-      color: #858097;
-      font-size: 12px;
-      line-height: 1.6;
-      text-align: center;
-    }
-
-    footer {
-      margin-top: 25px;
-      color: #666177;
-      font-size: 12px;
-    }
-
-    #result {
-      margin-top: 16px;
-      color: #bcb0ff;
-      font-size: 13px;
-      text-align: center;
-    }
-  </style>
-</head>
-
-<body>
-  <main class="container">
-    <div class="logo">E</div>
-
-    <h1>ESDEATH CLOUD</h1>
-    <p class="subtitle">Your bot. Your cloud. Your control.</p>
-
-    <section class="card">
-      <div class="status">
-        <span class="dot"></span>
-        <span id="serverStatus">Comprobando servidor...</span>
-      </div>
-
-      <label for="phone">Número de WhatsApp</label>
-
-      <input
-        id="phone"
-        class="input"
-        type="tel"
-        placeholder="Ej. 18095551234"
-        autocomplete="tel"
-      >
-
-      <button class="button" id="connect">
-        INICIAR CONEXIÓN
-      </button>
-
-      <p id="result"></p>
-
-      <p class="notice">
-        La vinculación todavía no está habilitada.
-        Nunca compartas tus códigos de acceso con terceros.
-      </p>
-    </section>
-
-    <footer>
-      ESDEATH CLOUD © 2026
-    </footer>
-  </main>
-
-  <script>
-    const statusText = document.getElementById('serverStatus');
-    const button = document.getElementById('connect');
-    const result = document.getElementById('result');
-
-    fetch('/api/status')
-      .then(response => {
-        if (!response.ok) throw new Error('Servidor no disponible');
-        return response.json();
-      })
-      .then(data => {
-        statusText.textContent =
-          data.name + ' · ' + data.status;
-      })
-      .catch(() => {
-        statusText.textContent = 'Servidor desconectado';
-      });
-
-    button.addEventListener('click', () => {
-      result.textContent =
-        'La conexión estará disponible en una próxima versión.';
-    });
-  </script>
-</body>
-</html>
-
-
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html>                                                  <html lang="es">
+<head>                                                           <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b10">
-<title>LILNAAYY | LN SYSTEM</title>
+<meta name="theme-color" content="#080b10">                      <title>LILNAAYY | LN SYSTEM</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -229,14 +9,12 @@ body{
  background:#080b10;color:#e9f3ff;
  font-family:Arial,sans-serif;
  min-height:100vh;padding:22px 14px;
-}
-main{max-width:720px;margin:auto}
+}                                                                main{max-width:720px;margin:auto}
 header{text-align:center;padding:35px 10px 25px}
 .spider{font-size:34px}
 h1{font-size:clamp(25px,7vw,39px);letter-spacing:3px;margin:12px 0}
 .subtitle{color:#8da9c4;font-size:12px;letter-spacing:2px}
-.creator{margin-top:17px;color:#b8d7f5;font-size:13px}
-.description{color:#8495a8;font-size:13px;margin-top:9px}
+.creator{margin-top:17px;color:#b8d7f5;font-size:13px}           .description{color:#8495a8;font-size:13px;margin-top:9px}
 .panel{
  background:linear-gradient(145deg,#111c29,#0b111a);
  border:1px solid #263b50;border-radius:15px;
@@ -244,8 +22,7 @@ h1{font-size:clamp(25px,7vw,39px);letter-spacing:3px;margin:12px 0}
  box-shadow:0 8px 30px #0006;
 }
 .panel h2{
- color:#d6eaff;font-size:15px;
- letter-spacing:2px;margin-bottom:15px;
+ color:#d6eaff;font-size:15px;                                    letter-spacing:2px;margin-bottom:15px;
 }
 .commands{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .command{
@@ -263,28 +40,22 @@ a{color:#8bcaff;text-decoration:none}
  transform:translateX(-50%);
  background:#17283a;border:1px solid #42617e;
  padding:11px 17px;border-radius:9px;
- font-size:13px;display:none;
-}
-@media(max-width:390px){
- .commands{grid-template-columns:1fr}
+ font-size:13px;display:none;                                    }
+@media(max-width:390px){                                          .commands{grid-template-columns:1fr}
 }
 </style>
-</head>
-
+</head>                                                          
 <body>
 <main>
 <header>
- <div class="spider">🕷️</div>
- <h1>𝑳𝑰𝑳 𝑵𝑨𝑨𝒀..𝑩𝑶𝑻://!?</h1>
+ <div class="spider">🕷️</div>                                      <h1>𝑳𝑰𝑳 𝑵𝑨𝑨𝒀..𝑩𝑶𝑻://!?</h1>
  <div class="subtitle">L N // SYSTEM</div>
  <div class="creator">👑 𝑪𝑹𝑬𝑨𝑫𝑶𝑹: 𝑳𝑵://𝑺𝒀𝑺𝑻𝑬𝑴</div>
  <p class="description">Administración, protección y herramientas.</p>
  <p class="description"><a href="https://instagram.com/itz.axllz_" target="_blank">Instagram oficial ↗</a></p>
-</header>
-
+</header>                                                        
 <section class="panel">
-<h2>🛡️ PROTECCIÓN</h2>
-<div class="commands">
+<h2>🛡️ PROTECCIÓN</h2>                                            <div class="commands">
 <button class="command"> <span>.antilink</span></button>
 <button class="command"><span>.antispam</span></button>
 <button class="command"><span>.antifalsos</span></button>
@@ -293,8 +64,7 @@ a{color:#8bcaff;text-decoration:none}
 </div>
 </section>
 
-<section class="panel">
-<h2>👥 ADMINISTRACIÓN</h2>
+<section class="panel">                                          <h2>👥 ADMINISTRACIÓN</h2>
 <div class="commands">
 <button class="command"><span>.mute</span></button>
 <button class="command"><span>.unmute</span></button>
@@ -302,40 +72,31 @@ a{color:#8bcaff;text-decoration:none}
 <button class="command"><span>.degradar</span></button>
 <button class="command"><span>.ban</span></button>
 <button class="command"><span>.banall</span> — vaciar grupo</button>
-<button class="command"><span>.del</span></button>
-<button class="command"><span>.abrir</span></button>
+<button class="command"><span>.del</span></button>               <button class="command"><span>.abrir</span></button>
 <button class="command"><span>.cerrar</span></button>
 <button class="command"><span>.advertir</span></button>
-<button class="command"><span>.advertencias</span></button>
-<button class="command"><span>.advertenciasall</span></button>
+<button class="command"><span>.advertencias</span></button>      <button class="command"><span>.advertenciasall</span></button>
 <button class="command"><span>.quitaradvertencia</span></button>
 <button class="command"><span>.reiniciaradvertencias</span></button>
-<button class="command"><span>.reiniciaradvertenciasall</span></button>
-<button class="command"><span>.invocar</span></button>
+<button class="command"><span>.reiniciaradvertenciasall</span></button>                                                           <button class="command"><span>.invocar</span></button>
 <button class="command"><span>.fantasmas &lt;cantidad&gt;</span></button>
 <button class="command"><span>.ejecutarfantasmas &lt;cantidad&gt;</span></button>
-<button class="command"><span>.anuncio</span></button>
-<button class="command"><span>.link</span></button>
+<button class="command"><span>.anuncio</span></button>           <button class="command"><span>.link</span></button>
 <button class="command"><span>.etiquetar</span></button>
 <button class="command"><span>.palabras</span></button>
 <button class="command"><span>.agregarpalabra</span></button>
-<button class="command"><span>.eliminarpalabra</span></button>
-<button class="command"><span>.listaofensivas</span></button>
+<button class="command"><span>.eliminarpalabra</span></button>   <button class="command"><span>.listaofensivas</span></button>
 </div>
 </section>
-
-<section class="panel">
-<h2>👑 CREADOR</h2>
-<div class="commands">
-<button class="command"><span>.salbot</span></button>
-<button class="command"><span>.seradmin</span></button>
+                                                                 <section class="panel">
+<h2>👑 CREADOR</h2>                                              <div class="commands">
+<button class="command"><span>.salbot</span></button>            <button class="command"><span>.seradmin</span></button>
 <button class="command"><span>.noseradmin</span></button>
 <button class="command"><span>.banuser @usuario</span></button>
 <button class="command"><span>.desbanuser @usuario</span></button>
 <button class="command"><span>.botglobal on/off</span></button>
 <button class="command"><span>.entra + enlace</span></button>
-<button class="command"><span>.bang</span></button>
-<button class="command"><span>.bangp</span></button>
+<button class="command"><span>.bang</span></button>              <button class="command"><span>.bangp</span></button>
 <button class="command"><span>.desbangp</span></button>
 <button class="command"><span>.desbang</span></button>
 <button class="command"><span>.desban</span></button>
@@ -343,8 +104,7 @@ a{color:#8bcaff;text-decoration:none}
 </section>
 
 <section class="panel">
-<h2>🖼️ STICKERS</h2>
-<div class="commands">
+<h2>🖼️ STICKERS</h2>                                              <div class="commands">
 <button class="command"><span>.s</span></button>
 <button class="command"><span>.s2</span></button>
 <button class="command"><span>.toimg</span></button>
@@ -352,17 +112,13 @@ a{color:#8bcaff;text-decoration:none}
 </section>
 
 <section class="panel">
-<h2>💵 CONSULTA BCV</h2>
-<div class="commands">
-<button class="command"><span>.dólar [cantidad]</span></button>
-</div>
-</section>
-
+<h2>💵 CONSULTA BCV</h2>                                         <div class="commands">
+<button class="command"><span>.dólar [cantidad]</span></button>  </div>
+</section>                                                       
 <section class="panel">
 <h2>⚙️ SISTEMA</h2>
 <div class="commands">
-<button class="command"><span>.menu</span></button>
-<button class="command"><span>.m [nombre del audio]</span></button>
+<button class="command"><span>.menu</span></button>              <button class="command"><span>.m [nombre del audio]</span></button>
 <button class="command"><span>.canal / .canales</span></button>
 <button class="command"><span>.ping</span></button>
 <button class="command"><span>.bot on/off</span></button>
@@ -376,19 +132,16 @@ a{color:#8bcaff;text-decoration:none}
 ❄️ 𝑳𝑰𝑳 𝑵𝑨𝑨𝒀..𝑩𝑶𝑻://!?<br><br>
 𝑳𝑵://𝑺𝒀𝑺𝑻𝑬𝑴
 </footer>
-</main>
-
+</main>                                                          
 <div id="toast">Comando copiado</div>
 <script>
 const toast=document.getElementById('toast');
 document.querySelectorAll('.command').forEach(button=>{
  button.addEventListener('click',async()=>{
-  const command=button.innerText.trim().split('—')[0].trim();
-  try{
+  const command=button.innerText.trim().split('—')[0].trim();      try{
    await navigator.clipboard.writeText(command);
    toast.textContent='Copiado: '+command;
-   toast.style.display='block';
-   setTimeout(()=>toast.style.display='none',1600);
+   toast.style.display='block';                                     setTimeout(()=>toast.style.display='none',1600);
   }catch{
    toast.textContent='No se pudo copiar';
    toast.style.display='block';
@@ -397,6 +150,4 @@ document.querySelectorAll('.command').forEach(button=>{
  });
 });
 </script>
-</body>
-</html>
-
+</body>                                                          </html>
