@@ -33,6 +33,27 @@ h1{font-size:clamp(25px,7vw,39px);letter-spacing:3px;margin:12px 0}
 }
 .command:active{background:#1c3045}
 .command span{color:#77bfff}
+ <section class="panel" id="connect">
+  <h2>📱 CONECTAR WHATSAPP</h2>
+  <p>Vincula tu propia cuenta de WhatsApp con LILNAAYY.</p>
+
+  <form id="pairing-form">
+    <label for="phone-number">Número con código de país</label>
+    <input
+      id="phone-number"
+      name="phone"
+      type="tel"
+      inputmode="numeric"
+      placeholder="Ej. 18095551234"
+      maxlength="15"
+      required
+    >
+    <button class="command" type="submit">Preparar conexión</button>
+    <p id="pairing-message">
+      Conexión en preparación.
+    </p>
+  </form>
+</section>
 footer{text-align:center;color:#64788d;font-size:12px;padding:25px 5px}
 a{color:#8bcaff;text-decoration:none}
 #toast{
